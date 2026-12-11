@@ -1,0 +1,14 @@
+{
+  "name": "PS → Figma 同步",
+  "id": "ps2figma-team-dev",
+  "api": "1.0.0",
+  "main": "dist/code.js",
+  "ui": "dist/ui.html",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": ["none"],
+    "devAllowedDomains": ["ws://localhost:7820", "http://localhost:7820"],
+    "reasoning": "连接本机 Photoshop 面板（CEP）起的 WebSocket 服务，接收图层数据"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "ps2figma-ps-panel",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Photoshop 端（CEP 面板）：读取选中图层，经本地 WebSocket 发给 Figma 插件",
+  "scripts": {
+    "test": "node --test \"test/*.test.js\""
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

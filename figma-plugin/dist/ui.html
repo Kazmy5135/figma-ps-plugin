@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 12px/1.5 Inter, "PingFang SC", "Microsoft YaHei", sans-serif; margin: 0; color: var(--figma-color-text, #222); background: var(--figma-color-bg, #fff); }
+  header { padding: 10px 12px; border-bottom: 1px solid var(--figma-color-border, #e5e5e5); display: flex; align-items: center; gap: 8px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #c33; flex: none; }
+  .dot.on { background: #1a9c4a; }
+  #status { flex: 1; }
+  input[type=number] { width: 64px; }
+  nav { display: flex; border-bottom: 1px solid var(--figma-color-border, #e5e5e5); }
+  nav button { flex: 1; border: 0; background: none; padding: 8px; cursor: pointer; color: inherit; border-bottom: 2px solid transparent; }
+  nav button.active { border-bottom-color: var(--figma-color-bg-brand, #0d99ff); font-weight: 600; }
+  section { padding: 12px; display: none; }
+  section.active { display: block; }
+  .primary { width: 100%; padding: 8px; border: 0; border-radius: 6px; background: var(--figma-color-bg-brand, #0d99ff); color: #fff; font-weight: 600; cursor: pointer; }
+  .primary:disabled { opacity: .5; cursor: default; }
+  #progress { margin: 10px 0; color: var(--figma-color-text-secondary, #666); min-height: 18px; }
+  h3 { font-size: 12px; margin: 14px 0 4px; }
+  ul { margin: 0; padding-left: 18px; }
+  li { margin: 2px 0; }
+  .muted { color: var(--figma-color-text-secondary, #888); }
+  .err { color: #d33; }
+  textarea { width: 100%; box-sizing: border-box; height: 230px; font: 11px/1.4 Consolas, Menlo, monospace; }
+  pre { max-height: 220px; overflow: auto; background: var(--figma-color-bg-secondary, #f5f5f5); padding: 8px; font-size: 11px; }
+  .row { display: flex; gap: 8px; margin-top: 8px; }
+  .row button { flex: 1; padding: 6px; cursor: pointer; }
+</style>
+</head>
+<body>
+<header>
+  <span id="dot" class="dot"></span>
+  <span id="status">正在连接 Photoshop…</span>
+  <label class="muted">端口 <input id="port" type="number" min="1024" max="65535" value="7820" /></label>
+</header>
+<nav>
+  <button data-tab="sync" class="active">同步</button>
+  <button data-tab="rules">规则</button>
+</nav>
+<section id="tab-sync" class="active">
+  <button id="pull" class="primary" disabled>从 PS 拉取当前选中的图层</button>
+  <p class="muted">也可以直接在 Photoshop 的「PS → Figma 同步」面板里点「同步到 Figma」。</p>
+  <div id="progress"></div>
+  <div id="result"></div>
+</section>
+<section id="tab-rules">
+  <p class="muted">只写要改的键，其余用默认值。保存后下一次同步生效。</p>
+  <textarea id="rules" spellcheck="false"></textarea>
+  <div class="row">
+    <button id="saveRules">保存规则</button>
+    <button id="showDefaults">查看默认规则</button>
+  </div>
+  <div id="rulesMsg"></div>
+  <pre id="defaults" style="display:none"></pre>
+</section>
+<script>"use strict";
+(() => {
+  // src/ui.ts
+  var $ = (id) => document.getElementById(id);
+  var dot = $("dot");
+  var statusEl = $("status");
+  var portEl = $("port");
+  var pullBtn = $("pull");
+  var progress = $("progress");
+  var result = $("result");
+  var ws = null;
+  var port = 7820;
+  var retryTimer;
+  var psInfo = "";
+  function toMain(msg) {
+    parent.postMessage({ pluginMessage: msg }, "*");
+  }
+  function send(msg) {
+    if (ws && ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(msg));
+  }
+  function setStatus(on, text) {
+    dot.classList.toggle("on", on);
+    statusEl.textContent = text;
+    pullBtn.disabled = !on;
+  }
+  function connect() {
+    clearTimeout(retryTimer);
+    if (ws) {
+      ws.onclose = null;
+      ws.close();
+    }
+    setStatus(false, `正在连接 Photoshop（localhost:${port}）…`);
+    let sock;
+    try {
+      sock = new WebSocket(`ws://localhost:${port}`);
+    } catch (e) {
+      scheduleRetry();
+      return;
+    }
+    ws = sock;
+    sock.onopen = () => send({ type: "hello", client: "figma", version: 1 });
+    sock.onmessage = (ev) => {
+      let msg;
+      try {
+        msg = JSON.parse(String(ev.data));
+      } catch (e) {
+        return;
+      }
+      onPsMessage(msg);
+    };
+    sock.onclose = () => {
+      setStatus(false, `未连接 Photoshop（localhost:${port}），2 秒后重试。PS 里要打开「PS → Figma 同步」面板。`);
+      scheduleRetry();
+    };
+    sock.onerror = () => {
+    };
+  }
+  function scheduleRetry() {
+    clearTimeout(retryTimer);
+    retryTimer = window.setTimeout(connect, 2e3);
+  }
+  function onPsMessage(msg) {
+    var _a, _b, _c;
+    switch (msg.type) {
+      case "hello":
+        psInfo = msg.psVersion ? `Photoshop ${msg.psVersion}` : "Photoshop";
+        setStatus(true, `已连接 ${psInfo}`);
+        break;
+      case "sync":
+        progress.textContent = `收到「${(_c = (_b = (_a = msg.envelope) == null ? void 0 : _a.document) == null ? void 0 : _b.name) != null ? _c : ""}」的图层数据，正在转换…`;
+        result.innerHTML = "";
+        toMain({ type: "convert", syncId: msg.syncId, envelope: msg.envelope });
+        break;
+      case "rasterResult": {
+        progress.textContent = `收到 ${msg.images.length} 张栅格图，正在建节点…`;
+        const images = (msg.images || []).map((img) => ({
+          layerId: img.layerId,
+          bounds: img.bounds,
+          bytes: base64ToBytes(img.png)
+        }));
+        toMain({ type: "rasters", syncId: msg.syncId, images, errors: msg.errors || [] });
+        break;
+      }
+      case "error":
+        progress.innerHTML = `<span class="err">${esc(msg.message)}</span>`;
+        break;
+    }
+  }
+  function base64ToBytes(b64) {
+    const bin = atob(b64);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function esc(s) {
+    return String(s != null ? s : "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  }
+  function renderReport(r, created) {
+    const list = (title, items, cls = "") => items.length ? `<h3>${title}（${items.length}）</h3><ul class="${cls}">${items.map((i) => `<li>${i}</li>`).join("")}</ul>` : "";
+    result.innerHTML = `<div>建了 ${created} 个节点。</div>` + list("被栅格化的图层", r.rasterized.map((i) => `<b>${esc(i.name)}</b> <span class="muted">— ${esc(i.detail)}</span>`)) + list("近似转换（外观可能和 PS 不同）", r.approximated.map((i) => `<b>${esc(i.name)}</b> <span class="muted">— ${esc(i.detail)}</span>`)) + list("缺少的字体（已替换）", r.missingFonts.map((f) => `${esc(f.wanted)} → ${esc(f.used)}`), "err") + list("跳过的图层", r.skipped.map((i) => `<b>${esc(i.name)}</b> <span class="muted">— ${esc(i.detail)}</span>`)) + list("提示", r.warnings.map(esc));
+  }
+  window.onmessage = (ev) => {
+    const msg = ev.data && ev.data.pluginMessage;
+    if (!msg) return;
+    switch (msg.type) {
+      case "settings":
+        port = Number(msg.port) || 7820;
+        portEl.value = String(port);
+        $("rules").value = JSON.stringify(msg.partialRules || {}, null, 2);
+        $("defaults").textContent = JSON.stringify(msg.defaultRules, null, 2);
+        connect();
+        break;
+      case "plan":
+        if (msg.rasterRequests.length === 0) {
+          progress.textContent = "正在建节点…";
+          toMain({ type: "rasters", syncId: msg.syncId, images: [], errors: [] });
+        } else {
+          progress.textContent = `有 ${msg.rasterRequests.length} 个图层需要栅格化，正在向 PS 要图…`;
+          send({ type: "rasterRequest", syncId: msg.syncId, items: msg.rasterRequests });
+        }
+        break;
+      case "done": {
+        const r = msg.report;
+        progress.textContent = `完成：${msg.rootName}`;
+        renderReport(r, msg.created);
+        send({
+          type: "syncDone",
+          syncId: msg.syncId,
+          summary: {
+            created: msg.created,
+            rasterized: r.rasterized.map((i) => `${i.name}（${i.detail}）`),
+            approximated: r.approximated.length,
+            skipped: r.skipped.length,
+            missingFonts: r.missingFonts.map((f) => f.wanted)
+          }
+        });
+        break;
+      }
+      case "error":
+        progress.innerHTML = `<span class="err">出错：${esc(msg.message)}</span>`;
+        if (msg.syncId) send({ type: "syncError", syncId: msg.syncId, message: msg.message });
+        break;
+      case "rulesSaved":
+        $("rulesMsg").innerHTML = msg.ok ? '<span class="muted">已保存。</span>' : `<span class="err">${esc(msg.error)}</span>`;
+        break;
+    }
+  };
+  pullBtn.onclick = () => {
+    progress.textContent = "已请求 PS 导出当前选中的图层…";
+    result.innerHTML = "";
+    send({ type: "requestSync" });
+  };
+  portEl.onchange = () => {
+    port = Number(portEl.value) || 7820;
+    toMain({ type: "savePort", port });
+    connect();
+  };
+  document.querySelectorAll("nav button").forEach((b) => {
+    b.onclick = () => {
+      document.querySelectorAll("nav button").forEach((x) => x.classList.toggle("active", x === b));
+      document.querySelectorAll("section").forEach((s) => s.classList.toggle("active", s.id === `tab-${b.dataset.tab}`));
+    };
+  });
+  $("saveRules").onclick = () => toMain({ type: "saveRules", text: $("rules").value });
+  $("showDefaults").onclick = () => {
+    const d = $("defaults");
+    d.style.display = d.style.display === "none" ? "block" : "none";
+  };
+  toMain({ type: "init" });
+})();
+</script>
+</body>
+</html>

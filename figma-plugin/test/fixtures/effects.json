@@ -1,0 +1,78 @@
+{
+  "format": "ps2figma/raw-v1",
+  "app": { "name": "Photoshop", "version": "22.5.0" },
+  "document": { "id": 4, "name": "样式.psd", "width": 800, "height": 400, "resolution": 72, "mode": "RGBColor", "profile": "sRGB IEC61966-2.1", "globalAngle": 120 },
+  "tree": [{ "id": 41 }, { "id": 42 }, { "id": 43 }, { "id": 44 }, { "id": 45 }],
+  "layers": {
+    "41": {
+      "desc": {
+        "name": "四种样式", "layerID": 41, "layerKind": 4, "visible": true, "mode": { "_enum": "blendMode", "_value": "normal" }, "opacity": 255, "fillOpacity": 255, "layerFXVisible": true,
+        "bounds": { "left": 47, "top": 47, "right": 153, "bottom": 153 }, "boundsNoEffects": { "left": 50, "top": 50, "right": 150, "bottom": 150 },
+        "adjustment": [{ "_obj": "solidColorLayer", "color": { "_obj": "RGBColor", "red": 255, "grain": 255, "blue": 255 } }],
+        "layerEffects": {
+          "scale": { "_unit": "percentUnit", "_value": 100 },
+          "innerShadow": { "enabled": true, "present": true, "mode": { "_enum": "blendMode", "_value": "multiply" }, "color": { "_obj": "RGBColor", "red": 0, "grain": 0, "blue": 0 }, "opacity": { "_unit": "percentUnit", "_value": 50 }, "useGlobalAngle": true, "localLightingAngle": { "_unit": "angleUnit", "_value": 30 }, "distance": { "_unit": "pixelsUnit", "_value": 5 }, "chokeMatte": { "_unit": "percentUnit", "_value": 20 }, "blur": { "_unit": "pixelsUnit", "_value": 10 } },
+          "solidFill": { "enabled": true, "present": true, "mode": { "_enum": "blendMode", "_value": "normal" }, "opacity": { "_unit": "percentUnit", "_value": 80 }, "color": { "_obj": "RGBColor", "red": 255, "grain": 0, "blue": 0 } },
+          "gradientFill": { "enabled": true, "present": true, "mode": { "_enum": "blendMode", "_value": "normal" }, "opacity": { "_unit": "percentUnit", "_value": 60 }, "angle": { "_unit": "angleUnit", "_value": 0 }, "type": { "_enum": "gradientType", "_value": "radial" }, "reverse": false, "align": true, "scale": { "_unit": "percentUnit", "_value": 100 },
+            "gradient": { "colors": [ { "color": { "red": 255, "grain": 0, "blue": 0 }, "location": 0, "midpoint": 50 }, { "color": { "red": 255, "grain": 0, "blue": 0 }, "location": 4096, "midpoint": 50 } ],
+              "transparency": [ { "opacity": { "_unit": "percentUnit", "_value": 100 }, "location": 0, "midpoint": 25 }, { "opacity": { "_unit": "percentUnit", "_value": 0 }, "location": 4096, "midpoint": 50 } ] } },
+          "frameFX": { "enabled": true, "present": true, "style": { "_enum": "frameStyle", "_value": "outsetFrame" }, "paintType": { "_enum": "frameFill", "_value": "solidColor" }, "mode": { "_enum": "blendMode", "_value": "normal" }, "opacity": { "_unit": "percentUnit", "_value": 100 }, "size": { "_unit": "pixelsUnit", "_value": 3 }, "color": { "_obj": "RGBColor", "red": 0, "grain": 255, "blue": 0 } }
+        }
+      },
+      "path": { "pathContents": { "pathComponents": [{ "shapeOperation": { "_enum": "shapeOperation", "_value": "add" }, "origin": { "keyOriginType": 1 },
+        "subpathListKey": [{ "closedSubpath": true, "points": [ { "anchor": { "horizontal": 50, "vertical": 50 } }, { "anchor": { "horizontal": 150, "vertical": 50 } }, { "anchor": { "horizontal": 150, "vertical": 150 } }, { "anchor": { "horizontal": 50, "vertical": 150 } } ] }] }] } }
+    },
+    "42": {
+      "desc": {
+        "name": "斜面浮雕", "layerID": 42, "layerKind": 4, "visible": true, "mode": { "_enum": "blendMode", "_value": "normal" }, "opacity": 255, "fillOpacity": 255,
+        "bounds": { "left": 200, "top": 50, "right": 300, "bottom": 150 }, "boundsNoEffects": { "left": 200, "top": 50, "right": 300, "bottom": 150 },
+        "adjustment": [{ "_obj": "solidColorLayer", "color": { "red": 200, "grain": 200, "blue": 200 } }],
+        "layerEffects": { "bevelEmboss": { "enabled": true, "present": true } }
+      },
+      "path": { "pathContents": { "pathComponents": [{ "subpathListKey": [{ "closedSubpath": true, "points": [ { "anchor": { "horizontal": 200, "vertical": 50 } }, { "anchor": { "horizontal": 300, "vertical": 50 } }, { "anchor": { "horizontal": 300, "vertical": 150 } }, { "anchor": { "horizontal": 200, "vertical": 150 } } ] }] }] } }
+    },
+    "43": {
+      "desc": {
+        "name": "外发光", "layerID": 43, "layerKind": 4, "visible": true, "mode": { "_enum": "blendMode", "_value": "normal" }, "opacity": 255, "fillOpacity": 255,
+        "bounds": { "left": 340, "top": 40, "right": 460, "bottom": 160 }, "boundsNoEffects": { "left": 350, "top": 50, "right": 450, "bottom": 150 },
+        "adjustment": [{ "_obj": "solidColorLayer", "color": { "red": 0, "grain": 0, "blue": 0 } }],
+        "layerEffects": {
+          "outerGlow": { "enabled": true, "present": true, "mode": { "_enum": "blendMode", "_value": "screen" }, "opacity": { "_unit": "percentUnit", "_value": 75 }, "color": { "red": 255, "grain": 255, "blue": 190 }, "chokeMatte": { "_unit": "percentUnit", "_value": 0 }, "blur": { "_unit": "pixelsUnit", "_value": 10 } },
+          "bevelEmboss": { "enabled": false, "present": true }
+        }
+      },
+      "path": { "pathContents": { "pathComponents": [{ "subpathListKey": [{ "closedSubpath": true, "points": [ { "anchor": { "horizontal": 350, "vertical": 50 } }, { "anchor": { "horizontal": 450, "vertical": 50 } }, { "anchor": { "horizontal": 450, "vertical": 150 } }, { "anchor": { "horizontal": 350, "vertical": 150 } } ] }] }] } }
+    },
+    "44": {
+      "desc": {
+        "name": "描边文字", "layerID": 44, "layerKind": 3, "visible": true, "mode": { "_enum": "blendMode", "_value": "normal" }, "opacity": 255, "fillOpacity": 255,
+        "bounds": { "left": 500, "top": 60, "right": 620, "bottom": 110 }, "boundsNoEffects": { "left": 502, "top": 62, "right": 610, "bottom": 100 },
+        "textKey": {
+          "textKey": "Title",
+          "textClickPoint": { "horizontal": { "_unit": "percentUnit", "_value": 62.5 }, "vertical": { "_unit": "percentUnit", "_value": 25 } },
+          "textShape": [{ "char": { "_enum": "char", "_value": "paint" } }],
+          "textStyleRange": [{ "from": 0, "to": 5, "textStyle": { "fontPostScriptName": "Inter-Bold", "fontName": "Inter", "fontStyleName": "Bold", "size": { "_unit": "pointsUnit", "_value": 40 }, "color": { "red": 255, "grain": 255, "blue": 255 } } }],
+          "paragraphStyleRange": [{ "from": 0, "to": 5, "paragraphStyle": { "align": { "_enum": "alignmentType", "_value": "left" } } }]
+        },
+        "layerEffects": {
+          "frameFX": { "enabled": true, "present": true, "style": { "_enum": "frameStyle", "_value": "centeredFrame" }, "paintType": { "_enum": "frameFill", "_value": "solidColor" }, "mode": { "_enum": "blendMode", "_value": "normal" }, "opacity": { "_unit": "percentUnit", "_value": 100 }, "size": { "_unit": "pixelsUnit", "_value": 2 }, "color": { "red": 0, "grain": 0, "blue": 0 } },
+          "dropShadowMulti": [
+            { "enabled": true, "present": true, "mode": { "_enum": "blendMode", "_value": "normal" }, "color": { "red": 0, "grain": 0, "blue": 0 }, "opacity": { "_unit": "percentUnit", "_value": 40 }, "useGlobalAngle": false, "localLightingAngle": { "_unit": "angleUnit", "_value": 90 }, "distance": { "_unit": "pixelsUnit", "_value": 2 }, "chokeMatte": { "_unit": "percentUnit", "_value": 0 }, "blur": { "_unit": "pixelsUnit", "_value": 4 } },
+            { "enabled": true, "present": true, "mode": { "_enum": "blendMode", "_value": "normal" }, "color": { "red": 0, "grain": 0, "blue": 0 }, "opacity": { "_unit": "percentUnit", "_value": 20 }, "useGlobalAngle": false, "localLightingAngle": { "_unit": "angleUnit", "_value": 90 }, "distance": { "_unit": "pixelsUnit", "_value": 8 }, "chokeMatte": { "_unit": "percentUnit", "_value": 50 }, "blur": { "_unit": "pixelsUnit", "_value": 16 } },
+            { "enabled": false, "present": true, "color": { "red": 255, "grain": 0, "blue": 0 } }
+          ]
+        }
+      }
+    },
+    "45": {
+      "desc": {
+        "name": "双描边", "layerID": 45, "layerKind": 4, "visible": true, "mode": { "_enum": "blendMode", "_value": "normal" }, "opacity": 255, "fillOpacity": 255,
+        "bounds": { "left": 650, "top": 50, "right": 750, "bottom": 150 }, "boundsNoEffects": { "left": 650, "top": 50, "right": 750, "bottom": 150 },
+        "adjustment": [{ "_obj": "solidColorLayer", "color": { "red": 255, "grain": 255, "blue": 0 } }],
+        "AGMStrokeStyleInfo": { "strokeEnabled": true, "fillEnabled": true, "strokeStyleLineWidth": { "_unit": "pixelsUnit", "_value": 1 }, "strokeStyleLineAlignment": { "_enum": "strokeStyleLineAlignment", "_value": "strokeStyleAlignInside" }, "strokeStyleContent": { "_obj": "solidColorLayer", "color": { "red": 0, "grain": 0, "blue": 0 } } },
+        "layerEffects": { "frameFX": { "enabled": true, "present": true, "style": { "_enum": "frameStyle", "_value": "outsetFrame" }, "size": { "_unit": "pixelsUnit", "_value": 4 }, "color": { "red": 255, "grain": 0, "blue": 0 } } }
+      },
+      "path": { "pathContents": { "pathComponents": [{ "subpathListKey": [{ "closedSubpath": true, "points": [ { "anchor": { "horizontal": 650, "vertical": 50 } }, { "anchor": { "horizontal": 750, "vertical": 50 } }, { "anchor": { "horizontal": 750, "vertical": 150 } }, { "anchor": { "horizontal": 650, "vertical": 150 } } ] }] }] } }
+    }
+  }
+}

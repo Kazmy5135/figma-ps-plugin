@@ -1,0 +1,101 @@
+{
+  "format": "ps2figma/raw-v1",
+  "app": { "name": "Photoshop", "version": "22.5.0" },
+  "document": { "id": 1, "name": "验收按钮.psd", "width": 375, "height": 200, "resolution": 72, "mode": "RGBColor", "profile": "sRGB IEC61966-2.1", "globalAngle": 120 },
+  "tree": [{ "id": 10, "children": [{ "id": 13 }, { "id": 12 }, { "id": 11 }] }],
+  "layers": {
+    "10": {
+      "desc": {
+        "_obj": "layer", "name": "按钮", "layerID": 10, "layerKind": 7, "visible": true,
+        "mode": { "_enum": "blendMode", "_value": "passThrough" }, "opacity": 255, "fillOpacity": 255,
+        "layerSection": { "_enum": "layerSectionType", "_value": "layerSectionStart" },
+        "bounds": { "_obj": "rectangle", "left": { "_unit": "pixelsUnit", "_value": 8 }, "top": { "_unit": "pixelsUnit", "_value": 34 }, "right": { "_unit": "pixelsUnit", "_value": 232 }, "bottom": { "_unit": "pixelsUnit", "_value": 104 } },
+        "boundsNoEffects": { "_obj": "rectangle", "left": { "_unit": "pixelsUnit", "_value": 20 }, "top": { "_unit": "pixelsUnit", "_value": 40 }, "right": { "_unit": "pixelsUnit", "_value": 220 }, "bottom": { "_unit": "pixelsUnit", "_value": 88 } }
+      }
+    },
+    "11": {
+      "desc": {
+        "_obj": "layer", "name": "底板", "layerID": 11, "layerKind": 4, "visible": true,
+        "mode": { "_enum": "blendMode", "_value": "normal" }, "opacity": 255, "fillOpacity": 255, "group": false,
+        "hasVectorMask": true, "vectorMaskEnabled": true, "layerFXVisible": true,
+        "bounds": { "_obj": "rectangle", "left": { "_unit": "pixelsUnit", "_value": 8 }, "top": { "_unit": "pixelsUnit", "_value": 34 }, "right": { "_unit": "pixelsUnit", "_value": 232 }, "bottom": { "_unit": "pixelsUnit", "_value": 104 } },
+        "boundsNoEffects": { "_obj": "rectangle", "left": { "_unit": "pixelsUnit", "_value": 20 }, "top": { "_unit": "pixelsUnit", "_value": 40 }, "right": { "_unit": "pixelsUnit", "_value": 220 }, "bottom": { "_unit": "pixelsUnit", "_value": 88 } },
+        "adjustment": [{ "_obj": "solidColorLayer", "color": { "_obj": "RGBColor", "red": 59, "grain": 130, "blue": 246 } }],
+        "AGMStrokeStyleInfo": { "_obj": "strokeStyle", "strokeEnabled": false, "fillEnabled": true },
+        "layerEffects": {
+          "_obj": "layerEffects", "scale": { "_unit": "percentUnit", "_value": 100 },
+          "dropShadow": {
+            "_obj": "dropShadow", "enabled": true, "present": true,
+            "mode": { "_enum": "blendMode", "_value": "multiply" },
+            "color": { "_obj": "RGBColor", "red": 0, "grain": 0, "blue": 0 },
+            "opacity": { "_unit": "percentUnit", "_value": 25 },
+            "useGlobalAngle": false, "localLightingAngle": { "_unit": "angleUnit", "_value": 90 },
+            "distance": { "_unit": "pixelsUnit", "_value": 4 }, "chokeMatte": { "_unit": "pixelsUnit", "_value": 0 },
+            "blur": { "_unit": "pixelsUnit", "_value": 12 }, "layerConceals": true
+          }
+        }
+      },
+      "path": {
+        "_obj": "path",
+        "pathContents": {
+          "_obj": "pathClass",
+          "pathComponents": [{
+            "_obj": "pathComponent",
+            "shapeOperation": { "_enum": "shapeOperation", "_value": "add" },
+            "origin": {
+              "_obj": "roundedRect", "keyOriginType": 2,
+              "keyOriginRRectRadii": { "_obj": "radii", "unitValueQuadVersion": 1, "topRight": { "_unit": "pixelsUnit", "_value": 12 }, "topLeft": { "_unit": "pixelsUnit", "_value": 12 }, "bottomLeft": { "_unit": "pixelsUnit", "_value": 12 }, "bottomRight": { "_unit": "pixelsUnit", "_value": 12 } },
+              "keyOriginShapeBBox": { "_obj": "unitRect", "unitValueQuadVersion": 1, "top": { "_unit": "pixelsUnit", "_value": 40 }, "left": { "_unit": "pixelsUnit", "_value": 20 }, "bottom": { "_unit": "pixelsUnit", "_value": 88 }, "right": { "_unit": "pixelsUnit", "_value": 220 } }
+            },
+            "subpathListKey": [{
+              "_obj": "subpathsList", "closedSubpath": true,
+              "points": [
+                { "_obj": "pathPoint", "anchor": { "_obj": "paint", "horizontal": { "_unit": "distanceUnit", "_value": 32 }, "vertical": { "_unit": "distanceUnit", "_value": 40 } }, "backward": { "_obj": "paint", "horizontal": { "_unit": "distanceUnit", "_value": 25.3724 }, "vertical": { "_unit": "distanceUnit", "_value": 40 } } },
+                { "_obj": "pathPoint", "anchor": { "_obj": "paint", "horizontal": { "_unit": "distanceUnit", "_value": 208 }, "vertical": { "_unit": "distanceUnit", "_value": 40 } }, "forward": { "_obj": "paint", "horizontal": { "_unit": "distanceUnit", "_value": 214.6276 }, "vertical": { "_unit": "distanceUnit", "_value": 40 } } },
+                { "_obj": "pathPoint", "anchor": { "_obj": "paint", "horizontal": { "_unit": "distanceUnit", "_value": 220 }, "vertical": { "_unit": "distanceUnit", "_value": 52 } }, "backward": { "_obj": "paint", "horizontal": { "_unit": "distanceUnit", "_value": 220 }, "vertical": { "_unit": "distanceUnit", "_value": 45.3724 } } },
+                { "_obj": "pathPoint", "anchor": { "_obj": "paint", "horizontal": { "_unit": "distanceUnit", "_value": 220 }, "vertical": { "_unit": "distanceUnit", "_value": 76 } }, "forward": { "_obj": "paint", "horizontal": { "_unit": "distanceUnit", "_value": 220 }, "vertical": { "_unit": "distanceUnit", "_value": 82.6276 } } },
+                { "_obj": "pathPoint", "anchor": { "_obj": "paint", "horizontal": { "_unit": "distanceUnit", "_value": 208 }, "vertical": { "_unit": "distanceUnit", "_value": 88 } }, "backward": { "_obj": "paint", "horizontal": { "_unit": "distanceUnit", "_value": 214.6276 }, "vertical": { "_unit": "distanceUnit", "_value": 88 } } },
+                { "_obj": "pathPoint", "anchor": { "_obj": "paint", "horizontal": { "_unit": "distanceUnit", "_value": 32 }, "vertical": { "_unit": "distanceUnit", "_value": 88 } }, "forward": { "_obj": "paint", "horizontal": { "_unit": "distanceUnit", "_value": 25.3724 }, "vertical": { "_unit": "distanceUnit", "_value": 88 } } },
+                { "_obj": "pathPoint", "anchor": { "_obj": "paint", "horizontal": { "_unit": "distanceUnit", "_value": 20 }, "vertical": { "_unit": "distanceUnit", "_value": 76 } }, "backward": { "_obj": "paint", "horizontal": { "_unit": "distanceUnit", "_value": 20 }, "vertical": { "_unit": "distanceUnit", "_value": 82.6276 } } },
+                { "_obj": "pathPoint", "anchor": { "_obj": "paint", "horizontal": { "_unit": "distanceUnit", "_value": 20 }, "vertical": { "_unit": "distanceUnit", "_value": 52 } }, "forward": { "_obj": "paint", "horizontal": { "_unit": "distanceUnit", "_value": 20 }, "vertical": { "_unit": "distanceUnit", "_value": 45.3724 } } }
+              ]
+            }]
+          }]
+        }
+      }
+    },
+    "12": {
+      "desc": {
+        "_obj": "layer", "name": "图标", "layerID": 12, "layerKind": 1, "visible": true,
+        "mode": { "_enum": "blendMode", "_value": "normal" }, "opacity": 230, "fillOpacity": 255,
+        "bounds": { "_obj": "rectangle", "left": { "_unit": "pixelsUnit", "_value": 36 }, "top": { "_unit": "pixelsUnit", "_value": 52 }, "right": { "_unit": "pixelsUnit", "_value": 60 }, "bottom": { "_unit": "pixelsUnit", "_value": 76 } },
+        "boundsNoEffects": { "_obj": "rectangle", "left": { "_unit": "pixelsUnit", "_value": 36 }, "top": { "_unit": "pixelsUnit", "_value": 52 }, "right": { "_unit": "pixelsUnit", "_value": 60 }, "bottom": { "_unit": "pixelsUnit", "_value": 76 } }
+      }
+    },
+    "13": {
+      "desc": {
+        "_obj": "layer", "name": "确定", "layerID": 13, "layerKind": 3, "visible": true,
+        "mode": { "_enum": "blendMode", "_value": "normal" }, "opacity": 255, "fillOpacity": 255,
+        "bounds": { "_obj": "rectangle", "left": { "_unit": "pixelsUnit", "_value": 104 }, "top": { "_unit": "pixelsUnit", "_value": 57 }, "right": { "_unit": "pixelsUnit", "_value": 137 }, "bottom": { "_unit": "pixelsUnit", "_value": 73 } },
+        "boundsNoEffects": { "_obj": "rectangle", "left": { "_unit": "pixelsUnit", "_value": 104 }, "top": { "_unit": "pixelsUnit", "_value": 57 }, "right": { "_unit": "pixelsUnit", "_value": 137 }, "bottom": { "_unit": "pixelsUnit", "_value": 73 } },
+        "textKey": {
+          "_obj": "textLayer",
+          "textKey": "确定",
+          "warp": { "_obj": "warp", "warpStyle": { "_enum": "warpStyle", "_value": "warpNone" } },
+          "textClickPoint": { "_obj": "paint", "horizontal": { "_unit": "percentUnit", "_value": 32 }, "vertical": { "_unit": "percentUnit", "_value": 35.5 } },
+          "orientation": { "_enum": "orientation", "_value": "horizontal" },
+          "textShape": [{ "_obj": "textShape", "char": { "_enum": "char", "_value": "paint" }, "orientation": { "_enum": "orientation", "_value": "horizontal" }, "transform": { "_obj": "transform", "xx": 1, "xy": 0, "yx": 0, "yy": 1, "tx": 0, "ty": 0 } }],
+          "textStyleRange": [{
+            "_obj": "textStyleRange", "from": 0, "to": 3,
+            "textStyle": {
+              "_obj": "textStyle", "fontPostScriptName": "SourceHanSansCN-Medium", "fontName": "Source Han Sans CN", "fontStyleName": "Medium",
+              "size": { "_unit": "pointsUnit", "_value": 16 }, "tracking": 50, "autoLeading": true,
+              "color": { "_obj": "RGBColor", "red": 255, "grain": 255, "blue": 255 }
+            }
+          }],
+          "paragraphStyleRange": [{ "_obj": "paragraphStyleRange", "from": 0, "to": 3, "paragraphStyle": { "_obj": "paragraphStyle", "align": { "_enum": "alignmentType", "_value": "center" }, "autoLeadingPercentage": 1.2 } }]
+        }
+      }
+    }
+  }
+}

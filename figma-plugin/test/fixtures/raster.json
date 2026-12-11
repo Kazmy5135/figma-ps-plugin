@@ -1,0 +1,29 @@
+{
+  "format": "ps2figma/raw-v1",
+  "app": { "name": "Photoshop", "version": "22.5.0" },
+  "document": { "id": 7, "name": "栅格.psd", "width": 400, "height": 300, "resolution": 72, "mode": "RGBColor", "profile": "Display P3", "globalAngle": 120 },
+  "tree": [{ "id": 71 }, { "id": 72 }, { "id": 73 }, { "id": 74 }, { "id": 75 }, { "id": 76 }, { "id": 77 }],
+  "layers": {
+    "71": { "desc": { "name": "智能对象", "layerID": 71, "layerKind": 5, "visible": true, "mode": { "_enum": "blendMode", "_value": "screen" }, "opacity": 255, "fillOpacity": 255,
+      "bounds": { "left": 10, "top": 10, "right": 110, "bottom": 60 }, "boundsNoEffects": { "left": 10, "top": 10, "right": 110, "bottom": 60 },
+      "smartObject": { "_obj": "smartObject", "fileReference": "logo.ai", "filterFX": [{ "_obj": "filterFX", "name": "高斯模糊" }] } } },
+    "72": { "desc": { "name": "带蒙版的照片", "layerID": 72, "layerKind": 1, "visible": true, "hasUserMask": true, "userMaskEnabled": true, "mode": { "_enum": "blendMode", "_value": "normal" }, "opacity": 255, "fillOpacity": 255,
+      "bounds": { "left": 120, "top": 10, "right": 220, "bottom": 110 }, "boundsNoEffects": { "left": 120, "top": 10, "right": 220, "bottom": 110 },
+      "layerEffects": { "bevelEmboss": { "enabled": true, "present": true } } } },
+    "73": { "desc": { "name": "纯色填充", "layerID": 73, "layerKind": 11, "visible": true, "mode": { "_enum": "blendMode", "_value": "normal" }, "opacity": 102, "fillOpacity": 255,
+      "bounds": { "left": 0, "top": 0, "right": 400, "bottom": 300 }, "boundsNoEffects": { "left": 0, "top": 0, "right": 400, "bottom": 300 },
+      "adjustment": [{ "_obj": "solidColorLayer", "color": { "_obj": "grayscale", "gray": { "_unit": "percentUnit", "_value": 25 } } }] } },
+    "74": { "desc": { "name": "图案填充", "layerID": 74, "layerKind": 10, "visible": true, "mode": { "_enum": "blendMode", "_value": "normal" }, "opacity": 255, "fillOpacity": 255,
+      "bounds": { "left": 0, "top": 0, "right": 400, "bottom": 300 }, "boundsNoEffects": { "left": 0, "top": 0, "right": 400, "bottom": 300 },
+      "adjustment": [{ "_obj": "patternLayer", "pattern": { "name": "格子" } }] } },
+    "75": { "desc": { "name": "曲线 1", "layerID": 75, "layerKind": 2, "visible": true, "mode": { "_enum": "blendMode", "_value": "normal" }, "opacity": 255, "fillOpacity": 255,
+      "bounds": { "left": 0, "top": 0, "right": 400, "bottom": 300 }, "boundsNoEffects": { "left": 0, "top": 0, "right": 400, "bottom": 300 },
+      "adjustment": [{ "_obj": "curves" }] } },
+    "76": { "desc": { "name": "空图层", "layerID": 76, "layerKind": 1, "visible": true, "mode": { "_enum": "blendMode", "_value": "normal" }, "opacity": 255, "fillOpacity": 255,
+      "bounds": { "left": 0, "top": 0, "right": 0, "bottom": 0 }, "boundsNoEffects": { "left": 0, "top": 0, "right": 0, "bottom": 0 } } },
+    "77": { "desc": { "name": "带蒙版的文字", "layerID": 77, "layerKind": 3, "visible": true, "hasUserMask": true, "mode": { "_enum": "blendMode", "_value": "normal" }, "opacity": 255, "fillOpacity": 255,
+      "bounds": { "left": 230, "top": 20, "right": 330, "bottom": 50 }, "boundsNoEffects": { "left": 230, "top": 20, "right": 330, "bottom": 50 },
+      "textKey": { "textKey": "Masked", "textClickPoint": { "horizontal": { "_unit": "percentUnit", "_value": 57.5 }, "vertical": { "_unit": "percentUnit", "_value": 15 } },
+        "textStyleRange": [{ "from": 0, "to": 6, "textStyle": { "fontName": "Arial", "fontStyleName": "Regular", "size": { "_unit": "pointsUnit", "_value": 24 } } }] } } }
+  }
+}

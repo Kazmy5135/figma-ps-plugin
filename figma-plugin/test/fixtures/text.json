@@ -1,0 +1,58 @@
+{
+  "format": "ps2figma/raw-v1",
+  "app": { "name": "Photoshop", "version": "22.5.0" },
+  "document": { "id": 3, "name": "文字@144ppi.psd", "width": 1000, "height": 500, "resolution": 144, "mode": "RGBColor", "profile": "sRGB IEC61966-2.1" },
+  "tree": [{ "id": 31 }, { "id": 32 }, { "id": 33 }],
+  "layers": {
+    "31": {
+      "desc": {
+        "name": "两行点文字", "layerID": 31, "layerKind": 3, "visible": true, "mode": { "_enum": "blendMode", "_value": "normal" }, "opacity": 255, "fillOpacity": 255,
+        "bounds": { "left": 100, "top": 80, "right": 180, "bottom": 140 }, "boundsNoEffects": { "left": 100, "top": 80, "right": 180, "bottom": 140 },
+        "textKey": {
+          "textKey": "Hello\rWorld",
+          "textClickPoint": { "horizontal": { "_unit": "percentUnit", "_value": 10 }, "vertical": { "_unit": "percentUnit", "_value": 20 } },
+          "textShape": [{ "char": { "_enum": "char", "_value": "paint" }, "orientation": { "_enum": "orientation", "_value": "horizontal" }, "transform": { "xx": 1, "xy": 0, "yx": 0, "yy": 1, "tx": 0, "ty": 0 } }],
+          "textStyleRange": [
+            { "from": 0, "to": 6, "textStyle": { "fontPostScriptName": "Roboto-Bold", "fontName": "Roboto", "fontStyleName": "Bold", "size": { "_unit": "pointsUnit", "_value": 12 }, "tracking": 100, "autoLeading": false, "leading": { "_unit": "pointsUnit", "_value": 18 }, "color": { "_obj": "RGBColor", "red": 255, "grain": 0, "blue": 0 } } },
+            { "from": 6, "to": 12, "textStyle": { "fontPostScriptName": "Roboto-Regular", "fontName": "Roboto", "fontStyleName": "Regular", "size": { "_unit": "pointsUnit", "_value": 12 }, "tracking": 0, "autoLeading": false, "leading": { "_unit": "pointsUnit", "_value": 18 }, "color": { "_obj": "RGBColor", "red": 0, "grain": 0, "blue": 255 }, "fontCaps": { "_enum": "fontCaps", "_value": "allCaps" } } }
+          ],
+          "paragraphStyleRange": [
+            { "from": 0, "to": 6, "paragraphStyle": { "align": { "_enum": "alignmentType", "_value": "left" } } },
+            { "from": 6, "to": 12, "paragraphStyle": { "align": { "_enum": "alignmentType", "_value": "left" } } }
+          ]
+        }
+      }
+    },
+    "32": {
+      "desc": {
+        "name": "段落文字", "layerID": 32, "layerKind": 3, "visible": true, "mode": { "_enum": "blendMode", "_value": "normal" }, "opacity": 204, "fillOpacity": 255,
+        "bounds": { "left": 380, "top": 205, "right": 500, "bottom": 225 }, "boundsNoEffects": { "left": 380, "top": 205, "right": 500, "bottom": 225 },
+        "textKey": {
+          "textKey": "段落文字内容",
+          "textClickPoint": { "horizontal": { "_unit": "percentUnit", "_value": 30 }, "vertical": { "_unit": "percentUnit", "_value": 40 } },
+          "textShape": [{ "char": { "_enum": "char", "_value": "box" }, "orientation": { "_enum": "orientation", "_value": "horizontal" },
+            "transform": { "xx": 1, "xy": 0, "yx": 0, "yy": 1, "tx": 0, "ty": 0 },
+            "bounds": { "_obj": "rectangle", "left": { "_unit": "pointsUnit", "_value": 0 }, "top": { "_unit": "pointsUnit", "_value": 0 }, "right": { "_unit": "pointsUnit", "_value": 100 }, "bottom": { "_unit": "pointsUnit", "_value": 50 } } }],
+          "textStyleRange": [
+            { "from": 0, "to": 6, "textStyle": { "fontPostScriptName": "PingFangSC-Regular", "fontName": "PingFang SC", "fontStyleName": "Regular", "size": { "_unit": "pointsUnit", "_value": 10 }, "autoLeading": true, "underline": { "_enum": "underline", "_value": "underlineOnLeftInVertical" }, "color": { "_obj": "RGBColor", "red": 51, "grain": 51, "blue": 51 } } }
+          ],
+          "paragraphStyleRange": [{ "from": 0, "to": 6, "paragraphStyle": { "align": { "_enum": "alignmentType", "_value": "right" }, "autoLeadingPercentage": 1.5 } }]
+        }
+      }
+    },
+    "33": {
+      "desc": {
+        "name": "旋转文字", "layerID": 33, "layerKind": 3, "visible": true, "mode": { "_enum": "blendMode", "_value": "normal" }, "opacity": 255, "fillOpacity": 255,
+        "bounds": { "left": 600, "top": 300, "right": 700, "bottom": 400 }, "boundsNoEffects": { "left": 600, "top": 300, "right": 700, "bottom": 400 },
+        "textKey": {
+          "textKey": "Tilt",
+          "textClickPoint": { "horizontal": { "_unit": "percentUnit", "_value": 60 }, "vertical": { "_unit": "percentUnit", "_value": 80 } },
+          "transform": { "xx": 0.866, "xy": 0.5, "yx": -0.5, "yy": 0.866, "tx": 0, "ty": 0 },
+          "textShape": [{ "char": { "_enum": "char", "_value": "paint" } }],
+          "textStyleRange": [{ "from": 0, "to": 4, "textStyle": { "fontPostScriptName": "Arial-BoldMT", "fontName": "Arial", "fontStyleName": "Bold", "size": { "_unit": "pointsUnit", "_value": 20 } } }],
+          "paragraphStyleRange": [{ "from": 0, "to": 4, "paragraphStyle": { "align": { "_enum": "alignmentType", "_value": "left" } } }]
+        }
+      }
+    }
+  }
+}

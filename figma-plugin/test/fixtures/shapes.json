@@ -1,0 +1,101 @@
+{
+  "format": "ps2figma/raw-v1",
+  "app": { "name": "Photoshop", "version": "22.5.0" },
+  "document": { "id": 2, "name": "形状.psd", "width": 800, "height": 300, "resolution": 72, "mode": "RGBColor", "profile": "sRGB IEC61966-2.1", "globalAngle": 120 },
+  "tree": [{ "id": 21 }, { "id": 22 }, { "id": 23 }, { "id": 24 }, { "id": 25 }],
+  "layers": {
+    "21": {
+      "desc": {
+        "name": "圆", "layerID": 21, "layerKind": 4, "visible": true, "mode": { "_enum": "blendMode", "_value": "normal" }, "opacity": 255, "fillOpacity": 255,
+        "bounds": { "left": 58, "top": 58, "right": 142, "bottom": 142 }, "boundsNoEffects": { "left": 58, "top": 58, "right": 142, "bottom": 142 },
+        "adjustment": [{ "_obj": "gradientLayer", "angle": { "_unit": "angleUnit", "_value": 90 }, "type": { "_enum": "gradientType", "_value": "linear" }, "align": true, "reverse": false, "scale": { "_unit": "percentUnit", "_value": 100 },
+          "gradient": { "_obj": "gradientClassEvent", "gradientForm": { "_enum": "gradientForm", "_value": "customStops" },
+            "colors": [
+              { "_obj": "colorStop", "color": { "_obj": "RGBColor", "red": 0, "grain": 0, "blue": 0 }, "location": 0, "midpoint": 50 },
+              { "_obj": "colorStop", "color": { "_obj": "RGBColor", "red": 255, "grain": 255, "blue": 255 }, "location": 4096, "midpoint": 50 }
+            ],
+            "transparency": [
+              { "_obj": "transferSpec", "opacity": { "_unit": "percentUnit", "_value": 100 }, "location": 0, "midpoint": 50 },
+              { "_obj": "transferSpec", "opacity": { "_unit": "percentUnit", "_value": 100 }, "location": 4096, "midpoint": 50 }
+            ] } }],
+        "AGMStrokeStyleInfo": { "_obj": "strokeStyle", "strokeEnabled": true, "fillEnabled": true,
+          "strokeStyleLineWidth": { "_unit": "pointsUnit", "_value": 2 },
+          "strokeStyleLineAlignment": { "_enum": "strokeStyleLineAlignment", "_value": "strokeStyleAlignOutside" },
+          "strokeStyleLineCapType": { "_enum": "strokeStyleLineCapType", "_value": "strokeStyleRoundCap" },
+          "strokeStyleLineJoinType": { "_enum": "strokeStyleLineJoinType", "_value": "strokeStyleRoundJoin" },
+          "strokeStyleLineDashSet": [{ "_unit": "noneUnit", "_value": 2 }, { "_unit": "noneUnit", "_value": 1 }],
+          "strokeStyleOpacity": { "_unit": "percentUnit", "_value": 100 },
+          "strokeStyleContent": { "_obj": "solidColorLayer", "color": { "_obj": "RGBColor", "red": 255, "grain": 0, "blue": 0 } } }
+      },
+      "path": { "pathContents": { "pathComponents": [{
+        "shapeOperation": { "_enum": "shapeOperation", "_value": "add" },
+        "origin": { "_obj": "ellipse", "keyOriginType": 5 },
+        "subpathListKey": [{ "closedSubpath": true, "points": [
+          { "anchor": { "horizontal": 100, "vertical": 60 }, "backward": { "horizontal": 77.908, "vertical": 60 }, "forward": { "horizontal": 122.092, "vertical": 60 } },
+          { "anchor": { "horizontal": 140, "vertical": 100 }, "backward": { "horizontal": 140, "vertical": 77.908 }, "forward": { "horizontal": 140, "vertical": 122.092 } },
+          { "anchor": { "horizontal": 100, "vertical": 140 }, "backward": { "horizontal": 122.092, "vertical": 140 }, "forward": { "horizontal": 77.908, "vertical": 140 } },
+          { "anchor": { "horizontal": 60, "vertical": 100 }, "backward": { "horizontal": 60, "vertical": 122.092 }, "forward": { "horizontal": 60, "vertical": 77.908 } }
+        ] }] }] } }
+    },
+    "22": {
+      "desc": {
+        "name": "三角", "layerID": 22, "layerKind": 4, "visible": true, "mode": { "_enum": "blendMode", "_value": "normal" }, "opacity": 255, "fillOpacity": 255,
+        "bounds": { "left": 160, "top": 60, "right": 240, "bottom": 140 }, "boundsNoEffects": { "left": 160, "top": 60, "right": 240, "bottom": 140 },
+        "adjustment": [{ "_obj": "solidColorLayer", "color": { "_obj": "RGBColor", "red": 255, "grain": 0, "blue": 0 } }]
+      },
+      "path": { "pathContents": { "pathComponents": [{
+        "shapeOperation": { "_enum": "shapeOperation", "_value": "add" },
+        "subpathListKey": [{ "closedSubpath": true, "points": [
+          { "anchor": { "horizontal": 200, "vertical": 60 } },
+          { "anchor": { "horizontal": 240, "vertical": 140 } },
+          { "anchor": { "horizontal": 160, "vertical": 140 } }
+        ] }] }] } }
+    },
+    "23": {
+      "desc": {
+        "name": "矩形（非实时）", "layerID": 23, "layerKind": 4, "visible": true, "mode": { "_enum": "blendMode", "_value": "normal" }, "opacity": 255, "fillOpacity": 128,
+        "bounds": { "left": 300, "top": 60, "right": 380, "bottom": 120 }, "boundsNoEffects": { "left": 300, "top": 60, "right": 380, "bottom": 120 },
+        "adjustment": [{ "_obj": "solidColorLayer", "color": { "_obj": "RGBColor", "red": 0, "grain": 255, "blue": 0 } }]
+      },
+      "path": { "pathContents": { "pathComponents": [{
+        "shapeOperation": { "_enum": "shapeOperation", "_value": "add" },
+        "subpathListKey": [{ "closedSubpath": true, "points": [
+          { "anchor": { "horizontal": 300, "vertical": 60 } },
+          { "anchor": { "horizontal": 380, "vertical": 60 } },
+          { "anchor": { "horizontal": 380, "vertical": 120 } },
+          { "anchor": { "horizontal": 300, "vertical": 120 } }
+        ] }] }] } }
+    },
+    "24": {
+      "desc": {
+        "name": "镂空", "layerID": 24, "layerKind": 4, "visible": true, "mode": { "_enum": "blendMode", "_value": "normal" }, "opacity": 255, "fillOpacity": 255,
+        "bounds": { "left": 400, "top": 60, "right": 500, "bottom": 160 }, "boundsNoEffects": { "left": 400, "top": 60, "right": 500, "bottom": 160 },
+        "adjustment": [{ "_obj": "solidColorLayer", "color": { "_obj": "RGBColor", "red": 0, "grain": 0, "blue": 255 } }]
+      },
+      "path": { "pathContents": { "pathComponents": [
+        { "shapeOperation": { "_enum": "shapeOperation", "_value": "add" },
+          "subpathListKey": [{ "closedSubpath": true, "points": [
+            { "anchor": { "horizontal": 400, "vertical": 60 } }, { "anchor": { "horizontal": 500, "vertical": 60 } },
+            { "anchor": { "horizontal": 500, "vertical": 160 } }, { "anchor": { "horizontal": 400, "vertical": 160 } } ] }] },
+        { "shapeOperation": { "_enum": "shapeOperation", "_value": "subtract" },
+          "subpathListKey": [{ "closedSubpath": true, "points": [
+            { "anchor": { "horizontal": 430, "vertical": 90 } }, { "anchor": { "horizontal": 470, "vertical": 90 } },
+            { "anchor": { "horizontal": 470, "vertical": 130 } }, { "anchor": { "horizontal": 430, "vertical": 130 } } ] }] }
+      ] } }
+    },
+    "25": {
+      "desc": {
+        "name": "旋转矩形", "layerID": 25, "layerKind": 4, "visible": true, "mode": { "_enum": "blendMode", "_value": "normal" }, "opacity": 255, "fillOpacity": 255,
+        "bounds": { "left": 560, "top": 60, "right": 640, "bottom": 140 }, "boundsNoEffects": { "left": 560, "top": 60, "right": 640, "bottom": 140 },
+        "adjustment": [{ "_obj": "solidColorLayer", "color": { "_obj": "RGBColor", "red": 128, "grain": 128, "blue": 128 } }]
+      },
+      "path": { "pathContents": { "pathComponents": [{
+        "shapeOperation": { "_enum": "shapeOperation", "_value": "add" },
+        "origin": { "_obj": "rectangle", "keyOriginType": 1, "Trnf": { "_obj": "transform", "xx": 0.7071, "xy": 0.7071, "yx": -0.7071, "yy": 0.7071, "tx": 0, "ty": 0 } },
+        "subpathListKey": [{ "closedSubpath": true, "points": [
+          { "anchor": { "horizontal": 600, "vertical": 60 } }, { "anchor": { "horizontal": 640, "vertical": 100 } },
+          { "anchor": { "horizontal": 600, "vertical": 140 } }, { "anchor": { "horizontal": 560, "vertical": 100 } }
+        ] }] }] } }
+    }
+  }
+}

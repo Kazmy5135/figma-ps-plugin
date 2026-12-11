@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<style>
+  body { margin: 0; padding: 10px; font: 12px/1.5 "Microsoft YaHei", "PingFang SC", sans-serif; background: #323232; color: #ddd; }
+  .row { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #c33; flex: none; }
+  .dot.on { background: #3c3; }
+  button { width: 100%; padding: 8px; border: 0; border-radius: 4px; background: #1473e6; color: #fff; font-weight: bold; cursor: pointer; }
+  button:disabled { background: #555; color: #999; cursor: default; }
+  #log { margin-top: 10px; background: #262626; border-radius: 4px; padding: 6px; height: calc(100vh - 140px); overflow: auto; font-size: 11px; white-space: pre-wrap; word-break: break-all; }
+  .muted { color: #999; }
+  .err { color: #f77; }
+  .ok { color: #8d8; }
+  input { width: 60px; background: #262626; color: #ddd; border: 1px solid #555; }
+</style>
+</head>
+<body>
+  <div class="row"><span id="dot" class="dot"></span><span id="status">启动中…</span></div>
+  <div class="row muted">端口 <input id="port" type="number" min="1024" max="65535" /> <span id="portHint"></span></div>
+  <button id="sync" disabled>同步选中图层到 Figma</button>
+  <div id="log"></div>
+  <script src="js/main.js"></script>
+</body>
+</html>
