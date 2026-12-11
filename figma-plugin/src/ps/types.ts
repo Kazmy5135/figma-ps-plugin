@@ -80,6 +80,7 @@ export type ShapeOrigin = {
   type: 'rect' | 'roundedRect' | 'ellipse' | 'line' | 'other';
   radii?: [number, number, number, number]; // 左上 右上 右下 左下
   transformed: boolean; // 实时形状被旋转/斜切过
+  box?: Rect; // 实时形状记录的外框（keyOriginShapeBBox）
 };
 export type PathComponent = { op: PathOp; subpaths: SubPath[]; origin?: ShapeOrigin };
 

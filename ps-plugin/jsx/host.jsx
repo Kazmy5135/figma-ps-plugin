@@ -275,6 +275,21 @@ var PS2F = (function () {
         executeAction(cTID('Ungr'), d, DialogModes.NO);
     }
 
+    // 裁掉四周的透明像素（组里有调整图层时 PS 给的边界是整张画布），同时修正 b。
+    // 先裁左上、量出画布少了多少，就是左上偏移；再裁右下。
+    function trimTransparent(doc, b) {
+        try {
+            var w0 = doc.width.as('px'), h0 = doc.height.as('px');
+            doc.trim(TrimType.TRANSPARENT, true, true, false, false);
+            var w1 = doc.width.as('px'), h1 = doc.height.as('px');
+            b.left += w0 - w1;
+            b.top += h0 - h1;
+            doc.trim(TrimType.TRANSPARENT, false, false, true, true);
+            b.right = b.left + doc.width.as('px');
+            b.bottom = b.top + doc.height.as('px');
+        } catch (e) {} // 全透明时 PS 会报错，保持原样
+    }
+
     function exportLayer(src, id, folder) {
         app.activeDocument = src;
         selectIds([id]);
@@ -307,6 +322,7 @@ var PS2F = (function () {
             b.bottom = Math.min(H, Math.ceil(b.bottom));
             if (b.right <= b.left || b.bottom <= b.top) throw new Error('图层在画布内没有像素');
             tmp.crop([UnitValue(b.left, 'px'), UnitValue(b.top, 'px'), UnitValue(b.right, 'px'), UnitValue(b.bottom, 'px')]);
+            trimTransparent(tmp, b);
 
             var f = new File(folder + '/ps2figma_' + id + '_' + new Date().getTime() + '.png');
             var opts = new PNGSaveOptions();

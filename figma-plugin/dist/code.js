@@ -248,6 +248,7 @@
     };
     if (kind === "group") {
       layer.children = (node.children || []).map((c) => normalizeNode(c, env, ctx)).filter((l) => l !== null);
+      fixGroupBounds(layer);
     } else if (kind === "shape") {
       layer.shape = normalizeShape(desc, raw.path, ctx, layer);
     } else if (kind === "text") {
@@ -259,6 +260,25 @@
       layer.adjustmentType = isObj(adj) ? String(adj._obj) : "unknown";
     }
     return layer;
+  }
+  function fixGroupBounds(g) {
+    const kids = (g.children || []).filter((c) => c.kind !== "adjustment");
+    const vis = kids.filter((c) => c.visible);
+    const use = vis.length ? vis : kids;
+    const b = unionOf(use.map((c) => c.bounds));
+    const bw = unionOf(use.map((c) => c.boundsWithEffects));
+    if (b) g.bounds = b;
+    if (bw) g.boundsWithEffects = bw;
+  }
+  function unionOf(rs) {
+    const v = rs.filter((r) => r.right > r.left && r.bottom > r.top);
+    if (!v.length) return null;
+    return {
+      left: Math.min(...v.map((r) => r.left)),
+      top: Math.min(...v.map((r) => r.top)),
+      right: Math.max(...v.map((r) => r.right)),
+      bottom: Math.max(...v.map((r) => r.bottom))
+    };
   }
   function zeroRect() {
     return { left: 0, top: 0, right: 0, bottom: 0 };
@@ -413,7 +433,7 @@
           };
         })
       }));
-      const origin = readOrigin(c, comps.length === 1 ? layerDesc : null, ctx);
+      const origin = readOrigin(c, i, comps.length, layerDesc, ctx);
       const comp = {
         op: i === 0 ? "add" : OPS[enumVal(c.shapeOperation, "add")] || "add",
         subpaths
@@ -427,18 +447,26 @@
     return [px(d.horizontal, ctx.res), px(d.vertical, ctx.res)];
   }
   var ORIGIN_TYPES = { 1: "rect", 2: "roundedRect", 4: "line", 5: "ellipse" };
-  function readOrigin(comp, layerDesc, ctx) {
+  function readOrigin(comp, index, compCount, layerDesc, ctx) {
     let holder = null;
-    for (const src of [comp, layerDesc]) {
-      if (!src) continue;
-      if (src.keyOriginType !== void 0) holder = src;
-      else {
-        const o = deepFind(src, "keyOriginType");
-        if (o !== void 0) {
-          holder = findHolder(src, "keyOriginType");
+    if (comp.keyOriginType !== void 0 && typeof comp.keyOriginType !== "object") holder = comp;
+    if (!holder) {
+      const lst = layerDesc.keyOriginType;
+      if (Array.isArray(lst)) {
+        const it = lst.length === compCount ? lst[index] : compCount === 1 ? lst[0] : void 0;
+        if (isObj(it) && it.keyOriginType !== void 0) holder = it;
+      } else if (lst !== void 0 && typeof lst !== "object" && compCount === 1) {
+        holder = layerDesc;
+      }
+    }
+    if (!holder && compCount === 1) {
+      for (const src of [comp, layerDesc]) {
+        const h = findHolder(src, "keyOriginType");
+        if (h && typeof h.keyOriginType !== "object") {
+          holder = h;
+          break;
         }
       }
-      if (holder) break;
     }
     if (!holder) return null;
     const t = num(holder.keyOriginType, NaN);
@@ -452,6 +480,10 @@
         px(radii.bottomRight, ctx.res),
         px(radii.bottomLeft, ctx.res)
       ];
+    }
+    const bb = holder.keyOriginShapeBBox;
+    if (isObj(bb)) {
+      origin.box = { left: px(bb.left, ctx.res), top: px(bb.top, ctx.res), right: px(bb.right, ctx.res), bottom: px(bb.bottom, ctx.res) };
     }
     const tr = holder.Trnf || holder.transform;
     if (isObj(tr)) {
@@ -867,6 +899,8 @@
   }
   var near = (a, b, eps = EPS) => Math.abs(a - b) <= eps;
   var same = (a, b, eps = EPS) => near(a[0], b[0], eps) && near(a[1], b[1], eps);
+  var sameRect = (a, b, eps = 0.5) => near(a.left, b.left, eps) && near(a.top, b.top, eps) && near(a.right, b.right, eps) && near(a.bottom, b.bottom, eps);
+  var onBoxEdge = ([x, y], b) => near(x, b.left) || near(x, b.right) || near(y, b.top) || near(y, b.bottom);
   function hasHandles(p) {
     return !same(p.fwd, p.anchor) || !same(p.bwd, p.anchor);
   }
@@ -886,6 +920,9 @@
         if (fromGeom) {
           const radii2 = o.radii ? clampRadii(o.radii, box) : fromGeom;
           return { type: "rect", box, radii: radii2 };
+        }
+        if (o.radii && (!o.box || sameRect(o.box, b)) && sp.points.every((p) => onBoxEdge(p.anchor, b))) {
+          return { type: "rect", box, radii: clampRadii(o.radii, box) };
         }
       }
     }

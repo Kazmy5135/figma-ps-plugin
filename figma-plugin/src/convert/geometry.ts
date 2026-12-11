@@ -47,6 +47,10 @@ export function controlBounds(components: PathComponent[]): Rect {
 const near = (a: number, b: number, eps = EPS) => Math.abs(a - b) <= eps;
 const same = (a: Vec2, b: Vec2, eps = EPS) => near(a[0], b[0], eps) && near(a[1], b[1], eps);
 
+const sameRect = (a: Rect, b: Rect, eps = 0.5) =>
+  near(a.left, b.left, eps) && near(a.top, b.top, eps) && near(a.right, b.right, eps) && near(a.bottom, b.bottom, eps);
+const onBoxEdge = ([x, y]: Vec2, b: Rect) => near(x, b.left) || near(x, b.right) || near(y, b.top) || near(y, b.bottom);
+
 function hasHandles(p: PathPoint) {
   return !same(p.fwd, p.anchor) || !same(p.bwd, p.anchor);
 }
@@ -72,6 +76,11 @@ export function detectPrimitive(comp: PathComponent, fromPath: boolean): Primiti
       if (fromGeom) {
         const radii = o.radii ? clampRadii(o.radii, box) : fromGeom;
         return { type: 'rect', box, radii };
+      }
+      // 半径占满短边时（比如 100×100、r=50），PS 存成 4 个锚点的路径，几何上看不出是矩形；
+      // 这时只要实时形状记录的外框和锚点外框一致、锚点都在外框边上，就相信实时形状。
+      if (o.radii && (!o.box || sameRect(o.box, b)) && sp.points.every((p) => onBoxEdge(p.anchor, b))) {
+        return { type: 'rect', box, radii: clampRadii(o.radii, box) };
       }
     }
   }

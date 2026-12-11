@@ -7,6 +7,7 @@ import type {
   LayerIR,
   PathComponent,
   ColorOverlayEffect,
+  Rect,
   StrokeEffect,
   StrokeIR,
   TextIR,
@@ -73,11 +74,11 @@ export function convertDocument(doc: DocIR, rules: Rules): Plan {
   return plan;
 }
 
-function collectBounds(layers: LayerIR[], rules: Rules) {
+function collectBounds(layers: LayerIR[], rules: Rules): Rect[] {
   return layers
     .filter((l) => l.visible || rules.hiddenLayers === 'keep')
     .filter((l) => l.kind !== 'adjustment')
-    .map((l) => l.boundsWithEffects);
+    .map((l) => l.boundsWithEffects); // 组的边界在 normalize 里已经改成子图层并集
 }
 
 // ---------------- 列表（处理剪贴蒙版） ----------------

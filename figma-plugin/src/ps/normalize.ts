@@ -150,6 +150,7 @@ function normalizeNode(node: RawTreeNode, env: RawEnvelope, ctx: Ctx): LayerIR |
     layer.children = (node.children || [])
       .map((c) => normalizeNode(c, env, ctx))
       .filter((l): l is LayerIR => l !== null);
+    fixGroupBounds(layer);
   } else if (kind === 'shape') {
     layer.shape = normalizeShape(desc, raw.path, ctx, layer);
   } else if (kind === 'text') {
@@ -161,6 +162,32 @@ function normalizeNode(node: RawTreeNode, env: RawEnvelope, ctx: Ctx): LayerIR |
     layer.adjustmentType = isObj(adj) ? String(adj._obj) : 'unknown';
   }
   return layer;
+}
+
+/**
+ * PS 2021 实测：用 AM 读组的 bounds 经常直接给整张画布（组里有调整图层时一定如此），
+ * 所以组的边界改用子图层（不算调整图层，优先只算可见的）的并集。
+ * 组自己的图层样式会超出这个范围，但带样式的组会整组栅格化，最终位置以导出的 PNG 为准。
+ */
+function fixGroupBounds(g: LayerIR) {
+  const kids = (g.children || []).filter((c) => c.kind !== 'adjustment');
+  const vis = kids.filter((c) => c.visible);
+  const use = vis.length ? vis : kids;
+  const b = unionOf(use.map((c) => c.bounds));
+  const bw = unionOf(use.map((c) => c.boundsWithEffects));
+  if (b) g.bounds = b;
+  if (bw) g.boundsWithEffects = bw;
+}
+
+function unionOf(rs: Rect[]): Rect | null {
+  const v = rs.filter((r) => r.right > r.left && r.bottom > r.top);
+  if (!v.length) return null;
+  return {
+    left: Math.min(...v.map((r) => r.left)),
+    top: Math.min(...v.map((r) => r.top)),
+    right: Math.max(...v.map((r) => r.right)),
+    bottom: Math.max(...v.map((r) => r.bottom)),
+  };
 }
 
 function zeroRect(): Rect {
@@ -335,7 +362,7 @@ function normalizePath(pathDesc: Desc | null | undefined, layerDesc: Desc, ctx: 
         };
       }),
     }));
-    const origin = readOrigin(c, comps.length === 1 ? layerDesc : null, ctx);
+    const origin = readOrigin(c, i, comps.length, layerDesc, ctx);
     const comp: PathComponent = {
       op: i === 0 ? 'add' : OPS[enumVal(c.shapeOperation, 'add')] || 'add',
       subpaths,
@@ -352,19 +379,33 @@ function point(p: unknown, ctx: Ctx): Vec2 {
 
 const ORIGIN_TYPES: { [k: number]: ShapeOrigin['type'] } = { 1: 'rect', 2: 'roundedRect', 4: 'line', 5: 'ellipse' };
 
-/** 实时形状信息（keyOriginType 等）。不同 PS 版本放的位置不一样，所以在路径组件里和图层描述符里都找一遍。 */
-function readOrigin(comp: Desc, layerDesc: Desc | null, ctx: Ctx): ShapeOrigin | null {
+/**
+ * 实时形状信息（keyOriginType 等）。不同 PS 版本放的位置不一样：
+ * - 路径组件自己带（较新版本）；
+ * - PS 2021（22.x）实测：图层描述符的 keyOriginType 是一个列表，每个路径组件一项，
+ *   每项是 { keyOriginType: 数字, keyOriginRRectRadii, keyOriginShapeBBox, transform, ... }。
+ */
+function readOrigin(comp: Desc, index: number, compCount: number, layerDesc: Desc, ctx: Ctx): ShapeOrigin | null {
   let holder: Desc | null = null;
-  for (const src of [comp, layerDesc]) {
-    if (!src) continue;
-    if (src.keyOriginType !== undefined) holder = src;
-    else {
-      const o = deepFind(src, 'keyOriginType');
-      if (o !== undefined) {
-        holder = findHolder(src, 'keyOriginType');
+  if (comp.keyOriginType !== undefined && typeof comp.keyOriginType !== 'object') holder = comp;
+  if (!holder) {
+    const lst = layerDesc.keyOriginType;
+    if (Array.isArray(lst)) {
+      // 列表与路径组件一一对应；长度对不上时只在单组件时取第一项
+      const it = lst.length === compCount ? lst[index] : compCount === 1 ? lst[0] : undefined;
+      if (isObj(it) && it.keyOriginType !== undefined) holder = it;
+    } else if (lst !== undefined && typeof lst !== 'object' && compCount === 1) {
+      holder = layerDesc;
+    }
+  }
+  if (!holder && compCount === 1) {
+    for (const src of [comp, layerDesc]) {
+      const h = findHolder(src, 'keyOriginType');
+      if (h && typeof h.keyOriginType !== 'object') {
+        holder = h;
+        break;
       }
     }
-    if (holder) break;
   }
   if (!holder) return null;
   const t = num(holder.keyOriginType, NaN);
@@ -378,6 +419,10 @@ function readOrigin(comp: Desc, layerDesc: Desc | null, ctx: Ctx): ShapeOrigin |
       px(radii.bottomRight, ctx.res),
       px(radii.bottomLeft, ctx.res),
     ];
+  }
+  const bb = holder.keyOriginShapeBBox;
+  if (isObj(bb)) {
+    origin.box = { left: px(bb.left, ctx.res), top: px(bb.top, ctx.res), right: px(bb.right, ctx.res), bottom: px(bb.bottom, ctx.res) };
   }
   const tr = holder.Trnf || holder.transform;
   if (isObj(tr)) {
