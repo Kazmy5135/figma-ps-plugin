@@ -483,8 +483,9 @@ function convertShape(l: LayerIR, ctx: Ctx): NodeSpec | null {
   return { ...result, ...base, kind: 'boolean', fills, ...(stroke ? { stroke } : {}) };
 }
 
+/** 布尔运算的子路径：要有填充（Figma 用子节点的填充几何做布尔，没填充会退化成描边线），外观由布尔节点自己的填充决定 */
 function emptyStyle(l: LayerIR) {
-  return { psLayerId: l.id, visible: true, opacity: 1, blendMode: 'NORMAL' as FBlend, effects: [], fills: [] as PaintSpec[] };
+  return { psLayerId: l.id, visible: true, opacity: 1, blendMode: 'NORMAL' as FBlend, effects: [], fills: [solid({ r: 0, g: 0, b: 0, a: 1 })] };
 }
 
 function vectorOf(comps: PathComponent[], name: string, id: number, ox: number, oy: number, box: Box) {

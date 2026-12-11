@@ -177,7 +177,7 @@
         }
         break;
       case "done": {
-        const r = msg.report;
+        const r = msg.UiReport;
         progress.textContent = `完成：${msg.rootName}`;
         renderReport(r, msg.created);
         send({

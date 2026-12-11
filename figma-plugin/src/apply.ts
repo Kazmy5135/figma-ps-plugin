@@ -28,9 +28,22 @@ type Ctx = {
   count: number;
 };
 
+function safe(f: () => void) {
+  try {
+    f();
+  } catch (e) {
+    /* 不影响结果的可选操作 */
+  }
+}
+
 const fontKey = (f: { family: string; style: string; postScriptName: string }) => `${f.family}\u0000${f.style}\u0000${f.postScriptName}`;
 
-export async function applyPlan(plan: Plan, rasters: Map<number, RasterImage>, rules: Rules): Promise<{ root: FrameNode; created: number; report: Report }> {
+export async function applyPlan(
+  plan: Plan,
+  rasters: Map<number, RasterImage>,
+  rules: Rules,
+  at?: { x: number; y: number },
+): Promise<{ root: FrameNode; created: number; report: Report }> {
   const report: Report = JSON.parse(JSON.stringify(plan.report));
   const ctx: Ctx = { rules, report, rasters, imageHashes: new Map(), fonts: new Map(), count: 0 };
   await loadFonts(plan.nodes, ctx);
@@ -41,18 +54,20 @@ export async function applyPlan(plan: Plan, rasters: Map<number, RasterImage>, r
   root.fills = [];
   root.clipsContent = false;
   root.resize(Math.max(1, box.width), Math.max(1, box.height));
-  const c = figma.viewport.center;
-  root.x = Math.round(c.x - box.width / 2);
-  root.y = Math.round(c.y - box.height / 2);
+  const c = at || { x: figma.viewport.center.x - box.width / 2, y: figma.viewport.center.y - box.height / 2 };
+  root.x = Math.round(c.x);
+  root.y = Math.round(c.y);
   figma.currentPage.appendChild(root);
-  root.setPluginData('ps2figma', JSON.stringify({ doc: plan.docName, at: Date.now() }));
+  safe(() => root.setPluginData('ps2figma', JSON.stringify({ doc: plan.docName, at: Date.now() })));
 
   const origin = { x: box.x, y: box.y };
   for (const spec of plan.nodes.slice().reverse()) {
     await build(spec, root, origin, ctx);
   }
-  figma.currentPage.selection = [root];
-  figma.viewport.scrollAndZoomIntoView([root]);
+  safe(() => {
+    figma.currentPage.selection = [root];
+    figma.viewport.scrollAndZoomIntoView([root]);
+  });
   return { root, created: ctx.count, report };
 }
 
@@ -142,12 +157,16 @@ function setCommon(node: SceneNode & BlendMixin, spec: NodeSpec, ctx: Ctx) {
     /* 个别节点不接受 PASS_THROUGH */
   }
   if (spec.effects.length) node.effects = spec.effects.map(toEffect);
-  node.setPluginData('psLayerId', String(spec.psLayerId));
+  safe(() => node.setPluginData('psLayerId', String(spec.psLayerId)));
   ctx.count++;
 }
 
 function setStroke(node: MinimalStrokesMixin, s: StrokeSpec | undefined) {
-  if (!s) return;
+  if (!s) {
+    // figma.createVector() 默认带 1px 黑描边，没有描边时要显式清掉
+    if (node.strokes.length) node.strokes = [];
+    return;
+  }
   node.strokes = s.paints.map(toPaint);
   node.strokeWeight = s.weight;
   node.strokeAlign = s.align;

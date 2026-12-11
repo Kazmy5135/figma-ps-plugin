@@ -1391,7 +1391,7 @@
     return __spreadValues(__spreadProps(__spreadValues(__spreadValues({}, result), base), { kind: "boolean", fills }), stroke ? { stroke } : {});
   }
   function emptyStyle(l) {
-    return { psLayerId: l.id, visible: true, opacity: 1, blendMode: "NORMAL", effects: [], fills: [] };
+    return { psLayerId: l.id, visible: true, opacity: 1, blendMode: "NORMAL", effects: [], fills: [solid({ r: 0, g: 0, b: 0, a: 1 })] };
   }
   function vectorOf(comps, name, id, ox, oy, box) {
     return {
@@ -1595,8 +1595,14 @@
   }
 
   // src/apply.ts
+  function safe(f) {
+    try {
+      f();
+    } catch (e) {
+    }
+  }
   var fontKey = (f) => `${f.family}\0${f.style}\0${f.postScriptName}`;
-  async function applyPlan(plan, rasters, rules) {
+  async function applyPlan(plan, rasters, rules, at) {
     const report = JSON.parse(JSON.stringify(plan.report));
     const ctx = { rules, report, rasters, imageHashes: /* @__PURE__ */ new Map(), fonts: /* @__PURE__ */ new Map(), count: 0 };
     await loadFonts(plan.nodes, ctx);
@@ -1606,17 +1612,19 @@
     root.fills = [];
     root.clipsContent = false;
     root.resize(Math.max(1, box.width), Math.max(1, box.height));
-    const c = figma.viewport.center;
-    root.x = Math.round(c.x - box.width / 2);
-    root.y = Math.round(c.y - box.height / 2);
+    const c = at || { x: figma.viewport.center.x - box.width / 2, y: figma.viewport.center.y - box.height / 2 };
+    root.x = Math.round(c.x);
+    root.y = Math.round(c.y);
     figma.currentPage.appendChild(root);
-    root.setPluginData("ps2figma", JSON.stringify({ doc: plan.docName, at: Date.now() }));
+    safe(() => root.setPluginData("ps2figma", JSON.stringify({ doc: plan.docName, at: Date.now() })));
     const origin = { x: box.x, y: box.y };
     for (const spec of plan.nodes.slice().reverse()) {
       await build(spec, root, origin, ctx);
     }
-    figma.currentPage.selection = [root];
-    figma.viewport.scrollAndZoomIntoView([root]);
+    safe(() => {
+      figma.currentPage.selection = [root];
+      figma.viewport.scrollAndZoomIntoView([root]);
+    });
     return { root, created: ctx.count, report };
   }
   function collectTextSpecs(nodes, out = []) {
@@ -1696,11 +1704,14 @@
     } catch (e) {
     }
     if (spec.effects.length) node.effects = spec.effects.map(toEffect);
-    node.setPluginData("psLayerId", String(spec.psLayerId));
+    safe(() => node.setPluginData("psLayerId", String(spec.psLayerId)));
     ctx.count++;
   }
   function setStroke(node, s) {
-    if (!s) return;
+    if (!s) {
+      if (node.strokes.length) node.strokes = [];
+      return;
+    }
     node.strokes = s.paints.map(toPaint);
     node.strokeWeight = s.weight;
     node.strokeAlign = s.align;
